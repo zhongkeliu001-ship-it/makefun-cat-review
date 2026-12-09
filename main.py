@@ -17,6 +17,9 @@ REVIEW = (
 
 
 def main() -> None:
+    assert REVIEW, "entry must not be empty"
+    assert "\n" not in REVIEW and "\r" not in REVIEW, "entry must be a single line"
+    assert len(REVIEW) <= 199, "entry must be at most 199 characters"
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(REVIEW + "\n", encoding="utf-8")
